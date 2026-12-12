@@ -1,0 +1,161 @@
+{
+  "version": "1.0",
+  "total_skills": 29,
+  "categories": [
+    "Programming Languages",
+    "AI / Machine Learning",
+    "Web & Full-Stack Development",
+    "Cloud & DevOps",
+    "Databases & Data Engineering",
+    "Software Architecture & Tools",
+    "Cybersecurity & Networking",
+    "Soft Skills & Leadership"
+  ],
+  "skills": [
+    {
+      "name": "Python",
+      "category": "Programming Languages",
+      "synonyms": ["python", "py", "python3", "python 3"]
+    },
+    {
+      "name": "JavaScript",
+      "category": "Programming Languages",
+      "synonyms": ["javascript", "js", "es6", "ecmascript"]
+    },
+    {
+      "name": "TypeScript",
+      "category": "Programming Languages",
+      "synonyms": ["typescript", "ts"]
+    },
+    {
+      "name": "Java",
+      "category": "Programming Languages",
+      "synonyms": ["java", "j2ee", "core java"]
+    },
+    {
+      "name": "C++",
+      "category": "Programming Languages",
+      "synonyms": ["c++", "cpp", "c plus plus"]
+    },
+    {
+      "name": "C#",
+      "category": "Programming Languages",
+      "synonyms": ["c#", "csharp", "c sharp", ".net c#"]
+    },
+    {
+      "name": "C",
+      "category": "Programming Languages",
+      "synonyms": ["c language", "ansi c"]
+    },
+    {
+      "name": "Go",
+      "category": "Programming Languages",
+      "synonyms": ["golang", "go language"]
+    },
+    {
+      "name": "React",
+      "category": "Web & Full-Stack Development",
+      "synonyms": ["react", "reactjs", "react.js"]
+    },
+    {
+      "name": "FastAPI",
+      "category": "Web & Full-Stack Development",
+      "synonyms": ["fastapi", "fast api"]
+    },
+    {
+      "name": "Docker",
+      "category": "Cloud & DevOps",
+      "synonyms": ["docker", "containerization"]
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "Databases & Data Engineering",
+      "synonyms": ["postgresql", "postgres", "sql"]
+    },
+    {
+      "name": "Large Language Models",
+      "category": "AI / Machine Learning",
+      "synonyms": ["llm", "large language model", "llms", "generative ai"]
+    },
+    {
+      "name": "Retrieval-Augmented Generation",
+      "category": "AI / Machine Learning",
+      "synonyms": ["rag", "retrieval augmented generation", "retrieval-augmented generation"]
+    },
+    {
+      "name": "LangChain",
+      "category": "AI / Machine Learning",
+      "synonyms": ["langchain", "lang chain"]
+    },
+    {
+      "name": "PyTorch",
+      "category": "AI / Machine Learning",
+      "synonyms": ["pytorch", "torch"]
+    },
+    {
+      "name": "TensorFlow",
+      "category": "AI / Machine Learning",
+      "synonyms": ["tensorflow", "tf"]
+    },
+    {
+      "name": "Machine Learning",
+      "category": "AI / Machine Learning",
+      "synonyms": ["ml", "machine learning"]
+    },
+    {
+      "name": "Deep Learning",
+      "category": "AI / Machine Learning",
+      "synonyms": ["deep learning", "dl"]
+    },
+    {
+      "name": "Redis",
+      "category": "Cloud & DevOps",
+      "synonyms": ["redis", "cache"]
+    },
+    {
+      "name": "Kubernetes",
+      "category": "Cloud & DevOps",
+      "synonyms": ["kubernetes", "k8s", "kubernetes orchestration"]
+    },
+    {
+      "name": "AWS",
+      "category": "Cloud & DevOps",
+      "synonyms": ["aws", "amazon web services"]
+    },
+    {
+      "name": "Tailwind CSS",
+      "category": "Web & Full-Stack Development",
+      "synonyms": ["tailwind", "tailwind css", "tailwindcss"]
+    },
+    {
+      "name": "MLOps",
+      "category": "AI / Machine Learning",
+      "synonyms": ["mlops", "machine learning operations"]
+    },
+    {
+      "name": "CI/CD",
+      "category": "Software Architecture & Tools",
+      "synonyms": ["ci/cd", "continuous integration", "continuous deployment", "github actions"]
+    },
+    {
+      "name": "Git",
+      "category": "Software Architecture & Tools",
+      "synonyms": ["git", "github", "version control"]
+    },
+    {
+      "name": "Communication",
+      "category": "Soft Skills & Leadership",
+      "synonyms": ["communication", "verbal communication", "written communication"]
+    },
+    {
+      "name": "Problem Solving",
+      "category": "Soft Skills & Leadership",
+      "synonyms": ["problem solving", "problem-solving", "analytical thinking"]
+    },
+    {
+      "name": "Agile Teamwork",
+      "category": "Soft Skills & Leadership",
+      "synonyms": ["agile", "teamwork", "agile teamwork", "scrum"]
+    }
+  ]
+}

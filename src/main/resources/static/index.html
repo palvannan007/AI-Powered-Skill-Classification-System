@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student-to-Industry Skill Gap Platform</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #5d6985;
+      --accent: #2156d6;
+      --accent-dark: #173ea6;
+      --border: #dfe6f2;
+      --success: #127a5a;
+      --warning: #a65f00;
+      --danger: #a72a2a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #eef4ff 0%, var(--bg) 45%, #edf7f3 100%);
+      color: var(--ink);
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 32px 20px 60px; }
+    header { margin-bottom: 28px; }
+    .eyebrow { color: var(--accent); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1 { margin: 10px 0 8px; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.05; }
+    .subtitle { max-width: 760px; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 0.92fr); gap: 22px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(27, 52, 111, 0.08);
+    }
+    .panel h2 { margin: 0; font-size: 1.12rem; }
+    .panel-header { padding: 20px 22px; border-bottom: 1px solid var(--border); }
+    .panel-body { padding: 22px; }
+    label { display: block; margin-bottom: 8px; font-weight: 700; }
+    textarea {
+      width: 100%; min-height: 180px; padding: 14px 16px; border: 1px solid #ccd7ec; border-radius: 12px;
+      font: inherit; resize: vertical; background: #fbfcff; color: var(--ink);
+    }
+    textarea:focus { outline: 3px solid rgba(33, 86, 214, 0.15); border-color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    button {
+      appearance: none; border: 0; border-radius: 12px; padding: 12px 18px; font: inherit; font-weight: 800;
+      color: white; background: var(--accent); cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+    }
+    button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    button:disabled { opacity: 0.55; cursor: wait; }
+    .secondary { background: #edf2ff; color: var(--accent); }
+    .secondary:hover { background: #dde7ff; }
+    .score-card { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+    .score { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 900; letter-spacing: -0.06em; color: var(--accent); }
+    .summary { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: #f4f7ff; color: #23469d; font-weight: 700; }
+    .error { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #fff0f0; color: var(--danger); border: 1px solid #f0b4b4; }
+    .error.visible { display: block; }
+    .results { margin-top: 24px; }
+    .results-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .metric { padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #fafcff; }
+    .metric strong { display: block; color: var(--ink); font-size: 1.5rem; }
+    .metric span { color: var(--muted); font-size: 0.82rem; }
+    .list { margin: 0; padding-left: 20px; }
+    .list li { margin-bottom: 9px; color: var(--ink); }
+    .list small { color: var(--muted); }
+    .resource { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #fafcff; margin-bottom: 12px; }
+    .resource-header { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .ml-insight { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .ml-category { display: block; margin-top: 6px; font-size: 1.15rem; }
+    .ml-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .ml-metric { padding: 12px; background: #f7faf9; border: 1px solid #dcebe5; border-radius: 10px; }
+    .ml-metric strong { display: block; font-size: 1.1rem; }
+    .ml-metric span { color: var(--muted); font-size: 0.78rem; }
+    .history-chart { display: grid; gap: 12px; }
+    .history-row { display: grid; grid-template-columns: minmax(76px, 110px) minmax(50px, 1fr) 54px; align-items: center; gap: 12px; }
+    .history-date { color: var(--muted); font-size: 0.82rem; }
+    .history-track { height: 10px; overflow: hidden; border-radius: 999px; background: #edf1f3; }
+    .history-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #167a62, #75b99c); }
+    .history-score { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge { display: inline-block; padding: 5px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+    .priority-critical { background: #fff0f0; color: var(--danger); }
+    .priority-secondary { background: #fff7e8; color: var(--warning); }
+    .muted { color: var(--muted); }
+    .loading { display: none; color: var(--muted); font-weight: 700; }
+    .loading.visible { display: inline; }
+    @media (max-width: 840px) {
+      .layout, .results-grid { grid-template-columns: 1fr; }
+      .container { padding-top: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">Student-to-Industry Skill Gap Platform</div>
+      <h1>Find the skills you need next.</h1>
+      <p class="subtitle">Paste a student's resume or skills profile and a target job description. The analysis runs against the Java Spring Boot API and displays matched skills, critical gaps, and a personalized learning roadmap.</p>
+    </header>
+
+    <section class="layout">
+      <form id="analysis-form" class="panel" novalidate>
+        <div class="panel-header"><h2>Skill gap input</h2></div>
+        <div class="panel-body">
+          <div>
+            <label for="resumeText">Student skills / resume</label>
+            <textarea id="resumeText" placeholder="Example: Python, Java, Docker, React, SQL, AWS" required></textarea>
+          </div>
+          <div style="margin-top: 20px;">
+            <label for="jobDescription">Target job description</label>
+            <textarea id="jobDescription" placeholder="Example: Required: Python, Kubernetes, AWS, React, machine learning..." required></textarea>
+          </div>
+          <div class="actions">
+            <button id="analyzeButton" type="submit">Analyze skill gap</button>
+            <button class="secondary" id="loadSampleButton" type="button">Load sample</button>
+          </div>
+          <div id="error" class="error" role="alert"></div>
+          <div id="loading" class="loading" aria-live="polite">Analyzing…</div>
+        </div>
+      </form>
+
+      <aside class="panel">
+        <div class="panel-header"><h2>Analysis results</h2></div>
+        <div class="panel-body">
+          <div class="score-card">
+            <span class="score" id="overallMatchScore">—</span>
+            <span class="muted">overall match</span>
+          </div>
+          <div id="summary" class="summary">Submit the form to generate a skill-gap analysis.</div>
+          <div class="results">
+            <div class="results-grid">
+              <div class="metric"><strong id="matchedCount">0</strong><span>Matched skills</span></div>
+              <div class="metric"><strong id="criticalCount">0</strong><span>Critical gaps</span></div>
+              <div class="metric"><strong id="secondaryCount">0</strong><span>Secondary gaps</span></div>
+              <div class="metric"><strong id="roadmapCount">0</strong><span>Roadmap items</span></div>
+            </div>
+          </div>
+          <div class="ml-insight" aria-live="polite">
+            <h3>Resume occupation model</h3>
+            <strong id="predictedOccupation" class="ml-category">Waiting for analysis</strong>
+            <span id="occupationConfidence" class="muted">No prediction yet</span>
+            <p id="modelStatus" class="muted">Checking model status…</p>
+            <div class="ml-metrics">
+              <div class="ml-metric"><strong id="modelAccuracy">—</strong><span>Holdout accuracy</span></div>
+              <div class="ml-metric"><strong id="modelMacroF1">—</strong><span>Macro F1</span></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel" style="margin-top: 22px;">
+      <div class="panel-header"><h2>Matched skills</h2></div>
+      <div class="panel-body">
+        <ul id="matchedSkills" class="list"><li class="muted">No analysis yet.</li></ul>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top: 22px;">
+      <div class="panel-header"><h2>Critical gaps and learning roadmap</h2></div>
+      <div class="panel-body">
+        <h3>Critical gaps</h3>
+        <ul id="criticalGaps" class="list"><li class="muted">No analysis yet.</li></ul>
+        <h3 style="margin-top: 24px;">Learning roadmap</h3>
+        <div id="roadmap"></div>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top: 22px;">
+      <div class="panel-header"><h2>Recent match trend</h2></div>
+      <div class="panel-body">
+        <div id="evaluationHistory" class="history-chart" aria-live="polite">
+          <p class="muted">Loading saved evaluations…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('analysis-form');
+    const errorElement = document.getElementById('error');
+    const loadingElement = document.getElementById('loading');
+    const analyzeButton = document.getElementById('analyzeButton');
+
+    function setLoading(isLoading) {
+      analyzeButton.disabled = isLoading;
+      loadingElement.classList.toggle('visible', isLoading);
+    }
+
+    function showError(message) {
+      errorElement.textContent = message;
+      errorElement.classList.add('visible');
+    }
+
+    function clearError() {
+      errorElement.textContent = '';
+      errorElement.classList.remove('visible');
+    }
+
+    function formatSkillList(skills) {
+      return (skills || []).map((skill) => {
+        const similarity = Number(skill.similarity || 0) * 100;
+        const status = skill.status || 'Matched';
+        return `<li><strong>${escapeHtml(skill.skill || 'Unknown skill')}</strong> — ${status} (${similarity.toFixed(0)}%)</li>`;
+      }).join('');
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderRoadmap(roadmap) {
+      if (!roadmap || !roadmap.length) {
+        document.getElementById('roadmap').innerHTML = '<p class="muted">No roadmap items were generated.</p>';
+        return;
+      }
+
+      document.getElementById('roadmap').innerHTML = roadmap.map((item) => `
+        <article class="resource">
+          <div class="resource-header">
+            <strong>${escapeHtml(item.skill || 'Skill')}</strong>
+            <span class="badge priority-${(item.priority || '').toLowerCase().replace(/\s+/g, '-')}">${escapeHtml(item.priority || 'Priority')}</span>
+          </div>
+          <p><strong>Resource:</strong> ${escapeHtml(item.resource || 'No resource provided')}</p>
+          <p><strong>Project:</strong> ${escapeHtml(item.recommended_project || 'No project provided')}</p>
+          <p><strong>Timeframe:</strong> ${escapeHtml(item.timeframe || 'Not specified')}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderModelInsights(prediction, metrics, preservePrediction = false) {
+      const predictionElement = document.getElementById('predictedOccupation');
+      const confidenceElement = document.getElementById('occupationConfidence');
+      const statusElement = document.getElementById('modelStatus');
+
+      if (prediction) {
+        predictionElement.textContent = prediction.category || 'Unknown category';
+        confidenceElement.textContent = `Model confidence: ${(Number(prediction.confidence || 0) * 100).toFixed(1)}%`;
+      } else if (!preservePrediction) {
+        predictionElement.textContent = 'No prediction available';
+        confidenceElement.textContent = 'The classifier needs a trained model and non-empty resume text.';
+      }
+
+      if (!metrics || metrics.status !== 'ready') {
+        statusElement.textContent = metrics?.message || 'Classifier is unavailable; skill-gap analysis remains available.';
+        document.getElementById('modelAccuracy').textContent = '—';
+        document.getElementById('modelMacroF1').textContent = '—';
+        return;
+      }
+
+      statusElement.textContent = `${metrics.algorithm} · ${metrics.trainingExamples} training resumes · ${metrics.categories} categories · ${metrics.validationExamples} holdout examples`;
+      document.getElementById('modelAccuracy').textContent = `${(Number(metrics.accuracy || 0) * 100).toFixed(1)}%`;
+      document.getElementById('modelMacroF1').textContent = `${(Number(metrics.macroF1 || 0) * 100).toFixed(1)}%`;
+    }
+
+    function renderEvaluationHistory(evaluations) {
+      const historyElement = document.getElementById('evaluationHistory');
+      const recent = (evaluations || [])
+        .slice()
+        .sort((left, right) => Date.parse(right.timestamp) - Date.parse(left.timestamp))
+        .slice(0, 8);
+
+      if (!recent.length) {
+        historyElement.innerHTML = '<p class="muted">No saved evaluations yet.</p>';
+        return;
+      }
+
+      historyElement.innerHTML = recent.map((evaluation) => {
+        const score = Math.max(0, Math.min(100, Number(evaluation.matchScore) || 0));
+        const date = new Date(evaluation.timestamp);
+        const dateLabel = Number.isNaN(date.getTime()) ? 'Unknown date' : date.toLocaleDateString();
+        return `
+          <div class="history-row">
+            <span class="history-date">${escapeHtml(dateLabel)}</span>
+            <div class="history-track" role="img" aria-label="Match score ${score.toFixed(1)} percent">
+              <span class="history-fill" style="width: ${score}%"></span>
+            </div>
+            <strong class="history-score">${score.toFixed(1)}%</strong>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function refreshDashboard() {
+      try {
+        const [modelResponse, historyResponse] = await Promise.all([
+          fetch('/api/ml/status'),
+          fetch('/api/evaluations')
+        ]);
+        if (modelResponse.ok) {
+          renderModelInsights(null, await modelResponse.json(), true);
+        }
+        if (historyResponse.ok) {
+          renderEvaluationHistory(await historyResponse.json());
+        }
+      } catch (error) {
+        document.getElementById('evaluationHistory').innerHTML = '<p class="muted">Saved evaluations are currently unavailable.</p>';
+      }
+    }
+
+    async function analyzeSkillGap(event) {
+      event.preventDefault();
+      clearError();
+
+      const resumeText = document.getElementById('resumeText').value.trim();
+      const jobDescription = document.getElementById('jobDescription').value.trim();
+
+      if (!resumeText || !jobDescription) {
+        showError('Both the student skills/resume and the job description are required.');
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const response = await fetch('/api/skill-gap/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ resumeText, jobDescription })
+        });
+
+        const result = await response.json().catch(() => null);
+        if (!response.ok) {
+          throw new Error(result?.details ? JSON.stringify(result.details) : result?.error || 'The API request failed.');
+        }
+
+        document.getElementById('overallMatchScore').textContent = `${Number(result.overallMatchScore || 0).toFixed(1)}%`;
+        document.getElementById('summary').textContent = result.summary || 'Analysis completed.';
+        document.getElementById('matchedCount').textContent = (result.matchedSkills || []).length;
+        document.getElementById('criticalCount').textContent = (result.criticalGaps || []).length;
+        document.getElementById('secondaryCount').textContent = (result.secondaryGaps || []).length;
+        document.getElementById('roadmapCount').textContent = (result.roadmap || []).length;
+        document.getElementById('matchedSkills').innerHTML = formatSkillList(result.matchedSkills) || '<li class="muted">No matched skills found.</li>';
+        document.getElementById('criticalGaps').innerHTML = formatSkillList(result.criticalGaps) || '<li class="muted">No critical gaps found.</li>';
+        renderRoadmap(result.roadmap);
+        renderModelInsights(result.occupationPrediction, result.mlModelMetrics);
+        await refreshDashboard();
+      } catch (error) {
+        showError(error.message || 'Unable to connect to the backend. Make sure that Spring Boot is running on port 8080.');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function loadSample() {
+      document.getElementById('resumeText').value = 'Python, Java, Docker, React, SQL, AWS, Git';
+      document.getElementById('jobDescription').value = 'We are seeking a software engineer with Python, Kubernetes, AWS, React, machine learning, and cloud architecture experience.';
+      clearError();
+    }
+
+    form.addEventListener('submit', analyzeSkillGap);
+    document.getElementById('loadSampleButton').addEventListener('click', loadSample);
+    refreshDashboard();
+  </script>
+</body>
+</html>

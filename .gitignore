@@ -1,0 +1,37 @@
+# Maven build output and packaged artifacts
+target/
+*.class
+*.jar
+*.war
+
+# Local databases and imported resume data
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+/data/raw/
+**/resumes_corpus.csv
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+application-local.properties
+application-*.local.properties
+
+# Logs, temporary files, and operating system metadata
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# IDE-specific state
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+
+# Generated Java migration artifacts
+/.github/java-upgrade/

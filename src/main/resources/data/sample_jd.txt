@@ -1,0 +1,24 @@
+Job Title: Senior Full-Stack AI Engineer
+Location: Remote / San Francisco, CA
+Experience: 3+ years
+
+About the Role:
+We are seeking a talented Senior Full-Stack AI Engineer to lead the design and development of our next-generation AI platform. You will build end-to-end applications combining modern React frontends with high-performance Python microservices and cutting-edge LLM pipelines.
+
+Requirements (Must-Have):
+- 3+ years experience with Python and software development best practices.
+- Proficiency in Machine Learning frameworks, particularly PyTorch or TensorFlow.
+- Strong hands-on experience building frontend web interfaces using React and TypeScript.
+- Expertise in API development using FastAPI or Django REST framework.
+- Experience deploying application containers with Docker.
+- Working knowledge of relational databases such as PostgreSQL or MySQL.
+- Demonstrated experience building Generative AI applications with Large Language Models, Retrieval-Augmented Generation (RAG), and LangChain.
+- Familiarity with CI/CD pipelines and version control using Git.
+
+Nice-to-Have Skills:
+- Experience orchestrating container workloads with Kubernetes.
+- Caching layer experience with Redis.
+- Modern CSS styling using Tailwind CSS.
+- MLOps experience including experiment tracking (MLflow / Weights & Biases).
+- Cloud deployment experience on AWS or GCP.
+- Soft skills: Strong Communication, Problem Solving, and Agile Teamwork.
